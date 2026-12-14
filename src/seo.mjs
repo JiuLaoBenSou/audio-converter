@@ -1,14 +1,14 @@
 // Codex, 2026-10-28. One metadata source for static pages and in-place language changes.
 const origin='https://zhuanmp3.com';
 export const seo={
-  zh:{url:origin+'/',title:'在线音频转 MP3｜OGG、FLAC、WAV、M4A 批量转换与 NCM/QMC 恢复',description:'免费将 OGG、FLAC、WAV、M4A 批量转为 192 kbps MP3，支持单曲和 ZIP 下载。音频在浏览器本地处理，无需注册。受支持的 NCM、QMC 文件按原编码恢复。',locale:'zh_CN'},
-  en:{url:origin+'/en.html',title:'Free MP3 Converter for OGG, FLAC, WAV & M4A | ZhuanMP3',description:'Convert OGG, FLAC, WAV and M4A to MP3 in your browser. Download tracks or a ZIP without uploading audio. Recover supported NCM and QMC files in their original format.',locale:'en_US'}
+  zh:{url:origin+'/',title:'NCM 转 MP3 在线转换器｜网易云音乐批量转换',description:'网易云音乐下载的 NCM 文件无法导入剪映或在车里播放？免费在浏览器批量恢复支持的 NCM 文件。MP3 可直接下载，FLAC 或 OGG 可再选一次转为 MP3。无需注册，音频不上传。',locale:'zh_CN'},
+  en:{url:origin+'/en.html',title:'NCM to MP3 Converter for NetEase Cloud Music | ZhuanMP3',description:'Recover supported NetEase Cloud Music NCM files in your browser for free. Download MP3 directly or select a recovered FLAC or OGG again to convert it to MP3.',locale:'en_US'}
 };
 export function toolSchema(lang) {
   const {url,description}=seo[lang];
   return JSON.stringify({'@context':'https://schema.org','@graph':[
     {'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'ZhuanMP3',alternateName:'转MP3'},
-    {'@type':'WebApplication',url,name:lang==='en'?'ZhuanMP3 Audio Converter':'转MP3 音频转换工具',
+    {'@type':'WebApplication',url,name:lang==='en'?'ZhuanMP3 NCM to MP3 Converter':'转MP3 NCM 转 MP3 在线转换器',
       description,inLanguage:lang==='en'?'en':'zh-CN',applicationCategory:'MultimediaApplication',
       operatingSystem:'Any',isAccessibleForFree:true,isPartOf:{'@id':origin+'/#website'}}
   ]}).replaceAll('<','\\u003c');

@@ -32,6 +32,9 @@ function renderItem(item){
   main.append(el('div','file-detail',item.state==='done'?t('detectedOutput',{ext:item.outputExt.toUpperCase()}):inputExpectation(item.name,document.documentElement.lang)));
   const state=el('div','file-state',`${item.state==='failed'?errorCategory(item.message,document.documentElement.lang)+' · ':''}${translateMessage(item.message)}`);main.append(state);
   if(item.state==='processing'){const progress=el('progress','file-progress');progress.max=100;progress.value=item.progress||0;progress.setAttribute('aria-label',t('progress',{name:item.name}));main.append(progress);}
+  if(item.state==='done' && /\.ncm$/i.test(item.name) && ['flac','ogg'].includes(item.outputExt)){
+    main.append(el('div','file-detail ncm-next',t('afterRecovery',{ext:item.outputExt.toUpperCase()})));
+  }
   if(item.warnings?.length)main.append(el('div','file-detail',item.warnings.map(translateMessage).join(' ')));
   const actions=el('div','file-buttons');
   if(item.state==='done'){const a=el('a','',t('download'));a.href=item.url;a.download=item.outputName;a.setAttribute('aria-label',t('downloadLabel',{name:item.outputName}));a.addEventListener('click',()=>metric('download_triggered','none','single'));actions.append(a);}

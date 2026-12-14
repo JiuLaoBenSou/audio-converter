@@ -3,7 +3,7 @@ import { build } from 'esbuild';
 import { mkdir, copyFile, writeFile, readFile, readdir } from 'node:fs/promises';
 import {staticText} from '../src/i18n.mjs';
 import {seo,toolSchema} from '../src/seo.mjs';
-import {contentPages,englishPages,guideNav,contentNav,renderContentPage} from '../src/content-pages.mjs';
+import {contentPages,englishPages,ncmNav,guideNav,contentNav,renderContentPage} from '../src/content-pages.mjs';
 await mkdir('dist',{recursive:true});
 await mkdir('docs',{recursive:true});
 await build({entryPoints:{app:'src/app.mjs',worker:'src/worker.mjs'},outdir:'dist',bundle:true,format:'esm',platform:'browser',target:['es2020'],minify:true,legalComments:'linked',metafile:true,plugins:[{name:'replaceable-lgpl-encoder',setup(build){build.onResolve({filter:/^@breezystack\/lamejs$/},()=>({path:'./vendor/lamejs.js',external:true}));}}]}).then(r=>writeFile('docs/build-meta.json',JSON.stringify(r.metafile,null,2)));
@@ -20,6 +20,7 @@ for(const [lang,filename] of [['zh','index.html'],['en','en.html']]){
   for(const [attr,key,value] of [['name','description',entry.description],['property','og:title',entry.title],['property','og:description',entry.description],['property','og:url',entry.url],['property','og:locale',entry.locale],['name','twitter:title',entry.title],['name','twitter:description',entry.description]])html=html.replace(new RegExp(`<meta ${attr}="${key}" content="[^"]*">`),`<meta ${attr}="${key}" content="${escape(value)}">`);
   html=html.replace(/<link rel="canonical" href="[^"]*">/,`<link rel="canonical" href="${entry.url}">`);
   html=html.replace('<!-- TOOL_SCHEMA -->',`<script type="application/ld+json" id="tool-schema">${toolSchema(lang)}</script>`);
+  html=html.replace('<!-- NCM_GUIDES -->',ncmNav(lang==='en'));
   html=html.replace('<!-- FORMAT_GUIDES -->',guideNav(lang==='en'));
   if(lang==='en')html=html.replace('href="./" class="brand"','href="./en.html" class="brand"');
   html=html.replace('<!-- CONTENT_NAV -->',contentNav(lang==='en'));

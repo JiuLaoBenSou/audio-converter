@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {contentPages, englishPages, guideNav, renderContentPage} from '../src/content-pages.mjs';
+import {contentPages, englishPages, ncmNav, guideNav, renderContentPage} from '../src/content-pages.mjs';
 import {seo, toolSchema} from '../src/seo.mjs';
 
 test('every canonical page is listed once, with reciprocal language links and consistent structured data',()=>{
@@ -28,7 +28,7 @@ test('every canonical page is listed once, with reciprocal language links and co
       assert.ok(!pages.has(canonical));
       pages.set(canonical,lang);
     }
-    for(const [,link] of guideNav(lang==='en').matchAll(/href="([^"]+)"/g)){
+    for(const [,link] of (ncmNav(lang==='en')+guideNav(lang==='en')).matchAll(/href="([^"]+)"/g)){
       assert.equal(pages.get(new URL(link,home).href),lang);
     }
   }
